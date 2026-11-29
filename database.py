@@ -83,12 +83,13 @@ def waiting_requests(db_file):
 def approve_request(db_file, number):
     """Change the repair's pickup date, then mark the request approved.
 
-    Return True if it was approved, or False if the request is missing or
-    was already decided.
+    Return a message for staff. A request that is already decided is not run again.
     """
     request = find_request(db_file, number)
-    if request is None or request["status"] != "waiting":
-        return False
+    if request is None:
+        return f"There is no request {number}."
+    if request["status"] != "waiting":
+        return f"Request {number} is already {request['status']}."
     change(
         db_file,
         "UPDATE repairs SET pickup_date = ? WHERE ticket_id = ?",
@@ -99,24 +100,25 @@ def approve_request(db_file, number):
         "UPDATE change_requests SET status = ? WHERE number = ?",
         ("approved", number),
     )
-    return True
+    return f"Request {number} approved."
 
 
 def reject_request(db_file, number):
     """Mark the request rejected and leave the repair alone.
 
-    Return True if it was rejected, or False if the request is missing or
-    was already decided.
+    Return a message for staff. A request that is already decided is not run again.
     """
     request = find_request(db_file, number)
-    if request is None or request["status"] != "waiting":
-        return False
+    if request is None:
+        return f"There is no request {number}."
+    if request["status"] != "waiting":
+        return f"Request {number} is already {request['status']}."
     change(
         db_file,
         "UPDATE change_requests SET status = ? WHERE number = ?",
         ("rejected", number),
     )
-    return True
+    return f"Request {number} rejected."
 
 
 def all_repairs(db_file):

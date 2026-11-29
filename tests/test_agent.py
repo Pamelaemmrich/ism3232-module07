@@ -34,7 +34,9 @@ def test_model_chosen_lookup_answers_from_the_database(tmp_path):
     )
     bot = make_bot(tmp_path, model)
     bot.respond("Is my repair R201 ready?")
-    assert bot.history[1]["content"] == "Repair R201 is ready. Pickup date is 2026-11-18."
+    assert (
+        bot.history[1]["content"] == "Repair R201 is ready. Pickup date is 2026-11-18."
+    )
 
 
 def test_made_up_pickup_date_never_reaches_the_database(tmp_path):
@@ -56,4 +58,7 @@ def test_keyword_model_still_answers_when_the_first_model_is_silent(tmp_path):
     model = FallbackModel(SilentModel(), KeywordModel())
     bot = make_bot(tmp_path, model)
     bot.respond("Where is repair R200?")
-    assert bot.history[1]["content"] == "Repair R200 is in repair. Pickup date is 2026-11-20."
+    assert (
+        bot.history[1]["content"]
+        == "Repair R200 is in repair. Pickup date is 2026-11-20."
+    )

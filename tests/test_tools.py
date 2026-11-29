@@ -74,7 +74,9 @@ def test_missing_ticket_id_is_refused(tmp_path):
 
 def test_made_up_ticket_id_is_refused(tmp_path):
     tools = make_tools(tmp_path)
-    reply = tools.run("look_up_repair", {"ticket_id": "R201"}, customer("Where is R200?"))
+    reply = tools.run(
+        "look_up_repair", {"ticket_id": "R201"}, customer("Where is R200?")
+    )
     assert "has not given that ticket ID" in reply
 
 

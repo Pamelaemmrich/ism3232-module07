@@ -68,7 +68,9 @@ def add_change_request(db_file, ticket_id, new_value):
 
 def find_request(db_file, number):
     """Return one change request, or None if there is no request with this number."""
-    return query_one(db_file, "SELECT * FROM change_requests WHERE number = ?", (number,))
+    return query_one(
+        db_file, "SELECT * FROM change_requests WHERE number = ?", (number,)
+    )
 
 
 def waiting_requests(db_file):

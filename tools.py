@@ -58,7 +58,9 @@ class SpokewellTools:
         if database.find_repair(self.db_file, ticket_id) is None:
             return "No repair with that ticket ID was found. Ticket IDs look like R200."
         number = database.add_change_request(self.db_file, ticket_id, new_date)
-        return f"Request {number} was sent to staff. The pickup date has not changed yet."
+        return (
+            f"Request {number} was sent to staff. The pickup date has not changed yet."
+        )
 
     def check_request(self, number):
         """Check what staff decided about one pickup date change request.

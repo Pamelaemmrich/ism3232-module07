@@ -64,3 +64,41 @@ with chat_tab:
         with st.spinner("Spoke is thinking..."):
             bot.respond(user_message)
         st.rerun()
+
+
+with staff_tab:
+    if "notice" in st.session_state:
+        st.success(st.session_state.notice)
+        del st.session_state.notice
+
+    st.subheader("Waiting for approval")
+    waiting = waiting_requests(DB_FILE)
+    if waiting == []:
+        st.write("Nothing is waiting.")
+    for request in waiting:
+        number = request["number"]
+        text_col, approve_col, reject_col = st.columns([4, 1, 1])
+        text_col.text(
+            f"Request {number}: {request['ticket_id']} to {request['new_value']}"
+        )
+        if approve_col.button("Approve", key=f"approve{number}"):
+            st.session_state.notice = approve_request(DB_FILE, number)
+            st.rerun()
+        if reject_col.button("Reject", key=f"reject{number}"):
+            st.session_state.notice = reject_request(DB_FILE, number)
+            st.rerun()
+
+    st.subheader("Repairs")
+    st.dataframe(all_repairs(DB_FILE))
+
+    st.subheader("Repairs by status")
+    st.dataframe(repairs_by_status(DB_FILE))
+
+    st.subheader("Restock a part")
+    with st.form("restock"):
+        name = st.selectbox("Part", part_names(DB_FILE))
+        stock = st.number_input("New stock", min_value=0, step=1)
+        if st.form_submit_button("Save"):
+            set_part_stock(DB_FILE, name, int(stock))
+            st.session_state.notice = f"The {name} now has {int(stock)} in stock."
+            st.rerun()

@@ -57,9 +57,7 @@ with chat_tab:
         if message["role"] != "tool":
             with st.chat_message(message["role"]):
                 show(message["content"])
-    user_message = st.chat_input(
-        "Ask Spoke about a repair, a part, or a pickup change"
-    )
+    user_message = st.chat_input("Ask Spoke about a repair, a part, or a pickup change")
     if user_message:
         with st.spinner("Spoke is thinking..."):
             bot.respond(user_message)

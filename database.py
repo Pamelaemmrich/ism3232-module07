@@ -127,11 +127,10 @@ def all_repairs(db_file):
     """Return every repair, for main.py."""
     return query_all(db_file, "SELECT * FROM repairs ORDER BY ticket_id")
 
+
 def repairs_by_status(db_file):
     """Return how many repairs have each status."""
-    sql = (
-        "SELECT status, COUNT(*) AS repairs FROM repairs GROUP BY status ORDER BY status"
-    )
+    sql = "SELECT status, COUNT(*) AS repairs FROM repairs GROUP BY status ORDER BY status"
     return query_all(db_file, sql)
 
 

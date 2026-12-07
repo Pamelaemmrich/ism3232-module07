@@ -1,7 +1,6 @@
 # Spokewell Bike Repair Support Agent
 
-<!-- Replace VIDEO_ID twice with your YouTube video ID once you record the demo. -->
-[![Demo video](https://img.youtube.com/vi/VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
+https://usfedu-my.sharepoint.com/:v:/r/personal/pamelaemmrich_usf_edu/Documents/Recordings/Meeting%20with%20Pamela%20Emmrich-20261206_211348-Meeting%20Recording/Exports/Meeting%20with%20Pamela%20Emmrich-20261206_211348-Meeting%20Recording.mp4?d=w5679c767cdaa48a595f54db595dea8ac&csf=1&web=1&e=jnLQUc 
 
 Author: Pamela Emmrich
 

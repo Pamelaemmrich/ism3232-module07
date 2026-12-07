@@ -72,6 +72,5 @@ total               18/24
 
 ## AI use
 
-I used Claude (Anthropic's AI chat assistant) to adapt Bayside's examples to Spokewell,
-to draft cases.py, the tests and this README, and to explain terminal and Streamlit
+I used Claude  to draft cases.py, the tests and to explain terminal and Streamlit
 errors. I ran the app, the tests and the evaluation myself and checked the results.
